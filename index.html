@@ -396,7 +396,7 @@ var css='.qp-vf-parent{display:flex!important;flex-direction:row!important;flex-
 +'button.qp-vf-btn{flex:1 1 0!important;width:100%!important;max-width:100%!important;min-height:60px!important;padding:12px 8px!important;margin:0!important;font-size:20px!important;font-weight:800!important;line-height:1.15!important;box-sizing:border-box!important;white-space:normal!important}'
 +'@media (max-width:480px){.qp-vf-parent{gap:10px!important}.qp-vf-parent>.qp-vf-cell{max-width:calc(50% - 5px)!important}button.qp-vf-btn{min-height:60px!important;font-size:20px!important}}';
 var st=document.createElement('style');st.id='qp-vf-row-2112-style';st.textContent=css;document.head.appendChild(st);
-function kind(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim().toUpperCase();if(/^[\u2713\u2714\u2717\u00d7]?\s*(V\s+)?VERO(\s*[\u2713\u2714\u2717\u00d7])?$/.test(t))return 'V';if(/^[\u2713\u2714\u2717\u00d7]?\s*(F\s+)?FALSO(\s*[\u2713\u2714\u2717\u00d7])?$/.test(t))return 'F';return '';}
+function kind(b){var t=(b.textContent||'').toUpperCase().replace(/[^A-Z]/g,'');if(t==='VERO'||t==='VVERO')return 'V';if(t==='FALSO'||t==='FFALSO')return 'F';return '';}
 function common(a,b){var n=a.parentElement;while(n&&!n.contains(b))n=n.parentElement;return n;}
 function cellOf(p,btn){var n=btn;while(n&&n.parentElement!==p)n=n.parentElement;return n;}
 function run(){try{
