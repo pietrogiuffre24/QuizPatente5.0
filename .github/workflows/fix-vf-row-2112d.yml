@@ -1,0 +1,62 @@
+name: fix-vf-row-2112d
+on:
+  push:
+    paths: ['.github/workflows/fix-vf-row-2112d.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: VERO FALSO in riga con stili inline
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          snippet=r'''<!-- qp-vf-row-2112 -->
+          <script>
+          (function(){
+          if(window.__qpVf2112d)return;window.__qpVf2112d=1;
+          var PROPS=['display','flex-direction','flex-wrap','gap','align-items','flex','max-width','min-width','width','min-height','padding','margin','font-size','font-weight','line-height','box-sizing','white-space'];
+          var prev=[];
+          function set(el,p,v){el.style.setProperty(p,v,'important');}
+          function kind(b){var t=(b.textContent||'').toUpperCase().replace(/[^A-Z]/g,'');if(t==='VERO'||t==='VVERO')return 'V';if(t==='FALSO'||t==='FFALSO')return 'F';return '';}
+          function common(a,b){var n=a.parentElement;while(n&&!n.contains(b))n=n.parentElement;return n;}
+          function cellOf(p,btn){var n=btn;while(n&&n.parentElement!==p)n=n.parentElement;return n;}
+          function run(){try{
+          var parents=new Set(),cells=new Set(),bs=new Set(),others=new Set();
+          if(!/admin/i.test(location.hash||'')){
+          var btns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return kind(b)&&b.getClientRects().length;});
+          for(var i=0;i+1<btns.length;i++){var a=btns[i],b=btns[i+1];if(kind(a)===kind(b))continue;var p=common(a,b);if(!p||p===document.body||p===document.documentElement)continue;parents.add(p);cells.add(cellOf(p,a));cells.add(cellOf(p,b));bs.add(a);bs.add(b);i++;}
+          }
+          parents.forEach(function(p){[].slice.call(p.children).forEach(function(ch){if(!cells.has(ch))others.add(ch);});});
+          var now=new Set();[parents,cells,bs,others].forEach(function(s){s.forEach(function(e){if(e)now.add(e);});});
+          prev.forEach(function(el){if(!now.has(el)){PROPS.forEach(function(pr){el.style.removeProperty(pr);});el.classList.remove('qp-vf-parent','qp-vf-cell','qp-vf-btn');}});
+          parents.forEach(function(p){p.classList.add('qp-vf-parent');set(p,'display','flex');set(p,'flex-direction','row');set(p,'flex-wrap','wrap');set(p,'gap','12px');set(p,'align-items','stretch');});
+          others.forEach(function(el){if(cells.has(el)||bs.has(el))return;set(el,'flex','0 0 100%');set(el,'max-width','100%');set(el,'box-sizing','border-box');});
+          bs.forEach(function(b){b.classList.add('qp-vf-btn');set(b,'flex','1 1 0');set(b,'width','100%');set(b,'min-height','60px');set(b,'padding','12px 8px');set(b,'margin','0');set(b,'font-size','20px');set(b,'font-weight','800');set(b,'line-height','1.15');set(b,'box-sizing','border-box');set(b,'white-space','normal');});
+          cells.forEach(function(el){if(!el)return;el.classList.add('qp-vf-cell');set(el,'flex','1 1 0');set(el,'min-width','0');set(el,'max-width','calc(50% - 6px)');set(el,'margin','0');set(el,'box-sizing','border-box');if(el.tagName!=='BUTTON')set(el,'display','flex');});
+          prev=[].slice.call(now);
+          }catch(e){}}
+          run();setInterval(run,400);
+          try{new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});}catch(e){}
+          window.addEventListener('hashchange',function(){setTimeout(run,50);});
+          })();
+          </script>'''
+          for name in ('index.html','xp/index.html'):
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8')
+              i=s.find('<!-- qp-vf-row-2112 -->');assert i>0,name
+              j=s.find('</script>',i);assert j>i,name
+              s=s[:i]+snippet+s[j+9:]
+              p.write_text(s,encoding='utf-8')
+              print(name,'script sostituito')
+              for m in list(re.finditer('serviceWorker',s))[:5]:
+                  print('SW',repr(s[max(0,m.start()-120):m.start()+180]))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/fix-vf-row-2112d.yml
+          git add index.html xp/index.html
+          git diff --cached --stat
+          git commit -m 'VERO e FALSO in riga stili inline prioritari'
+          git push
