@@ -1,0 +1,36 @@
+name: fix-vf-row-2112b
+on:
+  push:
+    paths: ['.github/workflows/fix-vf-row-2112b.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corregge riconoscimento V VERO F FALSO
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          bs=chr(92)
+          for name in ('index.html','xp/index.html'):
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8')
+              i=s.find('qp-vf-row-2112')
+              assert i>0, name
+              j=s.find('</script>',i)
+              assert j>i, name
+              seg=s[i:j]
+              n=seg.count(bs+bs)
+              seg2=seg.replace(bs+bs,bs)
+              assert 'VERO' in seg2 and (bs+'s+') in seg2
+              p.write_text(s[:i]+seg2+s[j:],encoding='utf-8')
+              print(name,'doppie barre corrette',n)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/fix-vf-row-2112b.yml
+          git add index.html xp/index.html
+          git diff --cached --stat
+          git commit -m 'Riconosce V VERO e F FALSO per riga unica'
+          git push
