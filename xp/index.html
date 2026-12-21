@@ -468,10 +468,10 @@ for(var i=0;i+1<btns.length;i++){var a=btns[i],b=btns[i+1];if(kind(a)===kind(b))
 parents.forEach(function(p){[].slice.call(p.children).forEach(function(ch){if(!cells.has(ch))others.add(ch);});});
 var now=new Set();[parents,cells,bs,others].forEach(function(s){s.forEach(function(e){if(e)now.add(e);});});
 prev.forEach(function(el){if(!now.has(el)){PROPS.forEach(function(pr){el.style.removeProperty(pr);});el.classList.remove('qp-vf-parent','qp-vf-cell','qp-vf-btn');}});
-parents.forEach(function(p){p.classList.add('qp-vf-parent');set(p,'display','flex');set(p,'flex-direction','row');set(p,'flex-wrap','wrap');set(p,'gap','12px');set(p,'align-items','stretch');});
+parents.forEach(function(p){p.classList.add('qp-vf-parent');set(p,'display','flex');set(p,'flex-direction','row');set(p,'flex-wrap','wrap');set(p,'gap','8px');set(p,'align-items','stretch');});
 others.forEach(function(el){if(cells.has(el)||bs.has(el))return;set(el,'flex','0 0 100%');set(el,'max-width','100%');set(el,'box-sizing','border-box');});
-bs.forEach(function(b){b.classList.add('qp-vf-btn');set(b,'flex','1 1 0');set(b,'width','100%');set(b,'min-height','60px');set(b,'padding','12px 8px');set(b,'margin','0');set(b,'font-size','20px');set(b,'font-weight','800');set(b,'line-height','1.15');set(b,'box-sizing','border-box');set(b,'white-space','normal');});
-cells.forEach(function(el){if(!el)return;el.classList.add('qp-vf-cell');set(el,'flex','1 1 0');set(el,'min-width','0');set(el,'max-width','calc(50% - 6px)');set(el,'margin','0');set(el,'box-sizing','border-box');if(el.tagName!=='BUTTON')set(el,'display','flex');});
+bs.forEach(function(b){b.classList.add('qp-vf-btn');set(b,'flex','1 1 0');set(b,'width','100%');set(b,'min-height','58px');set(b,'padding','12px 8px');set(b,'margin','0');set(b,'font-size','20px');set(b,'font-weight','800');set(b,'line-height','1.15');set(b,'box-sizing','border-box');set(b,'white-space','normal');});
+cells.forEach(function(el){if(!el)return;el.classList.add('qp-vf-cell');set(el,'flex','1 1 0');set(el,'min-width','0');set(el,'max-width','calc(50% - 4px)');set(el,'margin','0');set(el,'box-sizing','border-box');if(el.tagName!=='BUTTON')set(el,'display','flex');});
 prev=[].slice.call(now);
 }catch(e){}}
 run();setInterval(run,400);
