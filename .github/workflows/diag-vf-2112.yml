@@ -1,0 +1,26 @@
+name: diag-vf-2112
+on:
+  push:
+    paths: ['.github/workflows/diag-vf-2112.yml']
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnostica VERO FALSO e coda index
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          s=pathlib.Path('index.html').read_text(encoding='utf-8')
+          print('len',len(s),'body close',s.count('</body>'),'marker',s.find('qp-vf-row-2112'))
+          print('TAIL',repr(s[-1200:]))
+          for m in list(re.finditer('VERO',s))[:25]:
+              print('CTX',m.start(),repr(s[max(0,m.start()-220):m.start()+220]))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/diag-vf-2112.yml
+          git commit -m 'Diagnostica temporanea pulsanti VERO FALSO'
+          git push
