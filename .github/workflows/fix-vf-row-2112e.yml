@@ -1,0 +1,32 @@
+name: fix-vf-row-2112e
+on:
+  push:
+    paths: ['.github/workflows/fix-vf-row-2112e.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Riga VERO FALSO compatta
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for name in ('index.html','xp/index.html'):
+              p=pathlib.Path(name);s=p.read_text(encoding='utf-8')
+              i=s.find('<!-- qp-vf-row-2112 -->');assert i>0,name
+              j=s.find('</script>',i);seg=s[i:j]
+              seg=seg.replace("set(p,'gap','12px')","set(p,'gap','8px')")
+              seg=seg.replace("set(b,'min-height','60px')","set(b,'min-height','58px')")
+              seg=seg.replace('calc(50% - 6px)','calc(50% - 4px)')
+              assert "'8px'" in seg and '58px' in seg
+              p.write_text(s[:i]+seg+s[j:],encoding='utf-8')
+              print(name,'compatto')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/fix-vf-row-2112e.yml
+          git add index.html xp/index.html
+          git commit -m 'Riga VERO FALSO compatta per una schermata'
+          git push
