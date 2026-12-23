@@ -1,0 +1,109 @@
+name: am-import3-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  imp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importa AM ministeriale 2034
+        run: |
+          pip install -q curl_cffi beautifulsoup4
+          python3 - << 'PY'
+          import json,os,re,sys,codecs,collections
+          from curl_cffi import requests
+          from bs4 import BeautifulSoup
+          TOPICS=[
+          ('segnali-di-pericolo-patente-am','Segnali di pericolo',252),
+          ('segnali-di-divieto-obbligo-e-precedenza-patente-am','Segnali di divieto, obbligo e precedenza',332),
+          ('pannelli-integrativi-segnali-di-indicazione-segnali-luminosi-e-orizzontali-patente-am','Pannelli integrativi, segnali di indicazione, segnali luminosi e orizzontali',276),
+          ('norme-sulla-precedenza-patente-am','Norme sulla precedenza',119),
+          ('limiti-di-velocita-distanza-di-sicurezza-sorpasso-incrocio-e-norme-di-comportamento-patente-am','Limiti di velocità, distanza di sicurezza, sorpasso, incrocio e norme di comportamento',180),
+          ('fermata-sosta-e-definizioni-generali-patente-am','Fermata, sosta e definizioni generali',101),
+          ('cause-di-incidenti-e-assicurazione-patente-am','Cause di incidenti e assicurazione',200),
+          ('elementi-del-ciclomotore-e-uso-del-casco-patente-am','Elementi del ciclomotore e uso del casco',169),
+          ('comportamenti-e-sicurezza-alla-guida-del-ciclomotore-patente-am','Comportamenti e sicurezza alla guida del ciclomotore',187),
+          ('educazione-alla-legalita-e-responsabilita-patente-am','Educazione alla legalità e responsabilità',218)]
+          S=requests.Session(impersonate='chrome131')
+          def get(url):
+              r=S.get(url,timeout=60); r.raise_for_status(); return r
+          log=[]; questions=[]; images={}
+          for ti,(slug,name,exp) in enumerate(TOPICS,1):
+              got=[]; page=1
+              while len(got)<exp and page<=40:
+                  url='https://spesdriver.com/it/domande/'+slug+('' if page==1 else '/'+str(page))
+                  soup=BeautifulSoup(get(url).text,'html.parser')
+                  arts=soup.select('article')
+                  if not arts: break
+                  for a in arts:
+                      h=a.find(['h2','h3'])
+                      q=h.get_text(' ',strip=True) if h else ''
+                      lines=[x.strip() for x in a.get_text('\n').split('\n') if x.strip()]
+                      if ti==1 and page==1 and len(got)==0: log.append('FIRSTLINES '+repr(lines))
+                      ans=None; expl=''
+                      for idx,ln in enumerate(lines):
+                          if ln.lower().startswith('risposta esatta') and idx>0:
+                              ans=(lines[idx-1].strip().lower()=='vero')
+                          if ln.lower().startswith('spiegazione'):
+                              expl=' '.join(x for x in lines[idx+1:] if not x.lower().startswith('esercitati'))
+                      img=a.find('img')
+                      src=(img.get('src') or img.get('data-src')) if img else None
+                      if q and ans is not None: got.append({'q':q,'ans':ans,'expl':expl,'img':src})
+                  page+=1
+              log.append(f'TOPIC {ti} {name} got={len(got)} expected={exp}')
+              print(log[-1])
+              if len(got)!=exp:
+                  open('tools/am-import.txt','w',encoding='utf-8').write('\n'.join(log))
+                  sys.exit('conteggio argomento errato '+slug+' '+str(len(got)))
+              for n,item in enumerate(got,1): questions.append((ti,n,item))
+          assert len(questions)==2034
+          os.makedirs('img/am',exist_ok=True)
+          for ti,n,item in questions:
+              src=item['img']
+              if src:
+                  base=os.path.basename(src.split('?')[0])
+                  if base not in images:
+                      data=get(src if src.startswith('http') else 'https://spesdriver.com'+src).content
+                      open('img/am/'+base,'wb').write(data); images[base]=len(data)
+                  item['img']='img/am/'+base
+          log.append(f'IMAGES {len(images)} total_bytes={sum(images.values())}')
+          db=json.load(open('database_quiz.json',encoding='utf-8'))
+          before=collections.Counter(q.get('group') for q in db['extra'])
+          log.append('BEFORE '+str(dict(before)))
+          db['extra']=[q for q in db['extra'] if q.get('group')!='am']
+          for ti,n,item in questions:
+              db['extra'].append({'id':f'am_{ti}_{n}','group':'am','topic':f'am{ti:02d}','type':'vf','question':item['q'],'options':[],'answer':item['ans'],'explanation':item['expl'],'image':item['img']})
+          after=collections.Counter(q.get('group') for q in db['extra'])
+          log.append('AFTER '+str(dict(after)))
+          assert after['base']==before['base'] and after['am']==2034
+          json.dump(db,open('database_quiz.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+          html=open('index.html',encoding='utf-8').read()
+          m=re.search(r"ss=JSON\.parse\('",html); i=m.end(); j=i
+          while True:
+              if html[j]=='\\': j+=2; continue
+              if html[j]=="'": break
+              j+=1
+          data=json.loads(codecs.decode(html[i:j],'unicode_escape'))
+          it=data['rZ']['it']
+          it['groups']['am']={'sections':[{'id':'am','label':'Patente AM','topics':[{'id':f'am{ti:02d}','code':f'{ti:02d}','name':name} for ti,(slug,name,exp) in enumerate(TOPICS,1)]}]}
+          for lic in it['licenses']:
+              if lic['id']=='am':
+                  lic['group']='am'; lic['subtitle']='Ciclomotori e quadricicli leggeri'; lic['examMinutes']=25; lic['examQuestions']=30; lic['maxErrors']=3
+          raw=json.dumps(data,ensure_ascii=True,separators=(',',':')).replace("'","\\'")
+          html=html[:i]+raw+html[j:]
+          open('index.html','w',encoding='utf-8').write(html)
+          log.append('CONFIG am group=am exam=30/25/3 topics=10')
+          log.append('SAMPLE '+repr(questions[0][2])[:600])
+          open('tools/am-import.txt','w',encoding='utf-8').write('\n'.join(log))
+          print('\n'.join(log))
+          PY
+      - name: Commit AM
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html database_quiz.json img/am tools/am-import.txt
+          git diff --cached --stat
+          git commit -m "AM ministeriale 2034 domande 10 argomenti 30/25/3"
+          git push
