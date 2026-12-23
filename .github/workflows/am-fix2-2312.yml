@@ -1,0 +1,39 @@
+name: am-fix2-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Correggi configurazione AM
+        run: |
+          python3 - << 'PY'
+          import json,re,subprocess
+          log=open('tools/am-import.txt',encoding='utf-8').read()
+          TOPICS=re.findall(r'TOPIC \d+ (.+?) got=',log)
+          assert len(TOPICS)==10, TOPICS
+          commit=subprocess.check_output(['git','log','--format=%H','--grep=AM ministeriale 2034','-1'],text=True).strip()
+          html=subprocess.check_output(['git','show',commit+'^:index.html'],text=True)
+          amgroup={'sections':[{'id':'am','label':'Patente AM','topics':[{'id':f'am{ti:02d}','code':f'{ti:02d}','name':name} for ti,name in enumerate(TOPICS,1)]}]}
+          ins='"am":'+json.dumps(amgroup,ensure_ascii=True,separators=(',',':'))+','
+          assert '"groups":{' in html
+          html=html.replace('"groups":{','"groups":{'+ins,1)
+          pat=re.compile(r'(\{"id":"am","name":"AM","subtitle":")([^"]*)(","group":")([^"]*)(","examQuestions":30,"examMinutes":)20')
+          html,n=pat.subn(r'\g<1>Ciclomotori e quadricicli leggeri\g<3>am\g<5>25',html,count=1)
+          print('license replacements',n)
+          assert n==1
+          open('index.html','w',encoding='utf-8').write(html)
+          print('OK',TOPICS)
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix configurazione AM 2312"
+          git push
