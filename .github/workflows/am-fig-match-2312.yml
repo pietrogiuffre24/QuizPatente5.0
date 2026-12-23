@@ -1,0 +1,66 @@
+name: am-fig-match-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abbina figure AM e verifica contenuti
+        run: |
+          pip install -q Pillow
+          python3 - << 'PY'
+          import os,json,re,collections
+          from PIL import Image
+          def vec(p):
+              im=Image.open(p).convert('RGBA')
+              bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im)
+              return list(bg.convert('RGB').resize((64,64)).tobytes())
+          base={}
+          for f in os.listdir('img/base'):
+              if re.fullmatch(r'figura_\d+\.png',f):
+                  try: base[f]=vec('img/base/'+f)
+                  except Exception as e: print('skip',f,e)
+          print('base figures',len(base))
+          mapping={}; report=[]
+          for f in sorted(os.listdir('img/am')):
+              try: v=vec('img/am/'+f)
+              except Exception as e: report.append('ERR '+f+' '+repr(e)); continue
+              best=None; bd=1e18; second=1e18
+              for bf,bv in base.items():
+                  d=sum(abs(a-b) for a,b in zip(v,bv))/len(v)
+                  if d<bd: second=bd; bd=d; best=bf
+                  elif d<second: second=d
+              mapping[f]=(best,round(bd,2),round(second,2))
+              report.append(f'MATCH {f} -> {best} dist={bd:.2f} second={second:.2f}')
+          db=json.load(open('database_quiz.json',encoding='utf-8'))
+          am=[q for q in db['extra'] if q.get('group')=='am']
+          bas=[q for q in db['extra'] if q.get('group')=='base']
+          changed=0; unmatched=[]
+          for q in am:
+              if q.get('image'):
+                  f=os.path.basename(q['image']); best,d,sec=mapping.get(f,(None,999,999))
+                  if best and d<25:
+                      q['image']='img/base/'+best; changed+=1
+                  else: unmatched.append((f,best,d))
+          report.append(f'REMAPPED questions={changed} unmatched={unmatched}')
+          report.append(f'TOTALS am={len(am)} base={len(bas)}')
+          for t in ['am08','am09']:
+              qs=[q for q in am if q.get('topic')==t]
+              report.append(f'TOPIC {t} count={len(qs)}')
+              for q in qs[:3]: report.append('SAMPLE '+t+' '+q['text']+' | risposta='+str(q['answer']))
+          for kw in ['autostrada','airbag','seggiolini','ciclomotore','casco']:
+              report.append(f"KW {kw} am={sum(kw in q['text'].lower() for q in am)} base={sum(kw in q['text'].lower() for q in bas)}")
+          json.dump(db,open('database_quiz.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+          open('tools/am-verify.txt','w',encoding='utf-8').write('\n'.join(report))
+          print('\n'.join(report[-25:]))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database_quiz.json tools/am-verify.txt
+          git commit -m "AM figure con codice Fig come altre patenti"
+          git push
