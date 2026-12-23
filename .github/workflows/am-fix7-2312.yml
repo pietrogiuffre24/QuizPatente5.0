@@ -1,0 +1,30 @@
+name: am-fix7-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correggi testo domande AM
+        run: |
+          python3 - << 'PY'
+          import json
+          db=json.load(open('database_quiz.json',encoding='utf-8'))
+          n=0
+          for q in db['extra']:
+              if q.get('group')=='am' and 'question' in q:
+                  q['text']=q.pop('question'); n+=1
+          print('renamed',n)
+          assert n==2034
+          json.dump(db,open('database_quiz.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database_quiz.json
+          git commit -m "fix testo domande AM"
+          git push
