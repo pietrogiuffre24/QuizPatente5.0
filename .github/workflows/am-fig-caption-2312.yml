@@ -1,0 +1,28 @@
+name: am-fig-caption-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Didascalia Fig solo AM
+        run: |
+          python3 - << 'PY'
+          s=open('index.html',encoding='utf-8').read()
+          if 'qpAmFigCaption' not in s:
+              js="""<script>(function qpAmFigCaption(){function f(){document.querySelectorAll('img').forEach(function(im){var src=im.getAttribute('src')||'';var m=src.match(/img\\/am\\/figura_(\\d+)/);var old=im.parentNode?im.parentNode.querySelector(':scope > .qp-am-fig'):null;if(!m){if(old)old.remove();return;}var t='Fig. '+m[1];if(old){old.textContent=t;return;}var d=document.createElement('div');d.className='qp-am-fig';d.textContent=t;d.style.cssText='text-align:center;font-size:13px;font-weight:600;color:#334155;margin-top:2px';im.insertAdjacentElement('afterend',d);});}setInterval(f,400);f();})();</script>"""
+              assert '</body>' in s
+              s=s.replace('</body>',js+'</body>',1)
+              open('index.html','w',encoding='utf-8').write(s)
+          print('caption ok', 'qpAmFigCaption' in s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "AM didascalia Fig sotto immagine"
+          git push
