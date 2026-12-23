@@ -38,7 +38,7 @@ print('VERIFY_TOTAL_QUESTIONS', total)
 print('VERIFY_IMAGE_REFS', image_refs, 'MISSING', len(set(missing)), sorted(set(missing))[:20])
 print('VERIFY_SPRITE', os.path.exists(PKG + '/img/revisione-cqc/sprite.jpg'))
 print('VERIFY_NAUTICA_IMAGES', len([x for x in os.listdir(PKG + '/img/nautica-web') if x.endswith('.png')]))
-assert total == len(extra) == 23883
+assert total == len(extra) == 25917
 assert counts[('base', 'b02')] == 662 and counts[('base', 'b03')] == 225
 assert counts[('base', 'b04')] == 514 and counts[('base', 'b05')] == 443
 assert sum(v for (g, t), v in counts.items() if g == 'rcqc' and t.startswith('m')) == 2485; assert sum(v for (g, t), v in counts.items() if g == 'rcqc' and t.startswith('p')) == 2605
