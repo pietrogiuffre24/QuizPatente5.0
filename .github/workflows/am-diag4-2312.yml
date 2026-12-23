@@ -1,0 +1,57 @@
+name: am-diag4-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag4
+        run: |
+          python3 - << 'PY'
+          import re,json,subprocess,os,codecs
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          html=open('index.html',encoding='utf-8',errors='replace').read()
+          m=re.search(r"ss=JSON\.parse\('",html)
+          p('SS pos',m.start() if m else None)
+          if m:
+              i=m.end(); j=i
+              while True:
+                  if html[j]=='\\': j+=2; continue
+                  if html[j]=="'": break
+                  j+=1
+              raw=html[i:j]; p('SS rawlen',len(raw),repr(raw[:200]))
+              try:
+                  s=codecs.decode(raw,'unicode_escape')
+                  data=json.loads(s)
+                  p('SS keys',list(data.keys()))
+                  for k,v in data.items():
+                      p('SSNODE',k,type(v).__name__,len(v) if hasattr(v,'__len__') else v)
+                      if isinstance(v,dict):
+                          for kk,vv in v.items(): p('SSSUB',k,kk,type(vv).__name__,len(vv) if hasattr(vv,'__len__') else vv,repr(vv)[:500] if not isinstance(vv,(dict,list)) or len(str(vv))<500 else '')
+                      elif isinstance(v,list) and v: p('SSSAMPLE',k,repr(v[0])[:800])
+              except Exception as e: p('SSERR',repr(e))
+          for kw in ['examMinutes','examQuestions','maxErrors','minutes:','duration:','time:','questions:','errors:']:
+              idx=[x.start() for x in re.finditer(re.escape(kw),html)]
+              p('KW',kw,len(idx))
+              for i in idx[:2]: p('CTX',kw,repr(html[max(0,i-200):i+500]))
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+          for name,url in [('spes','https://spesdriver.com/it/test/category/706/patente-am')]:
+              r=subprocess.run(['curl','-sS','-L','-A',ua,'-o','/tmp/'+name+'.html','-w','%{http_code} %{size_download}',url],capture_output=True,text=True)
+              p('DL',name,r.stdout,r.stderr[:200])
+              t=open('/tmp/'+name+'.html',encoding='utf-8',errors='replace').read()
+              p('SPES head',repr(t[:1500]))
+              p('SPES hrefs',sorted(set(re.findall(r'href="([^"]*(?:test|category|quiz)[^"]*)"',t)))[:60])
+              p('SPES api',sorted(set(re.findall(r'https?://[^"\' ]*(?:api|\.json)[^"\' ]*',t)))[:40])
+          open('tools/am-diag4.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/am-diag4.txt
+          git diff --cached --quiet || git commit -m "diag4 AM 2312"
+          git push
