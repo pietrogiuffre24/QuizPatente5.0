@@ -1,0 +1,232 @@
+IT keys ['categories', 'groups', 'licenses', 'rhymes']
+NODE it dict 4 keys ['categories', 'groups', 'licenses', 'rhymes']
+NODE it/categories list 6
+ITEM it/categories {'id': 'amab', 'name': 'AM, A1/A2/A e B1/B/BE', 'desc': 'Ciclomotori, moto, auto e rimorchi', 'color': '#0284C7'}
+ITEM it/categories {'id': 'sup', 'name': 'Patenti Superiori C e D', 'desc': 'Camion, minibus e autobus', 'color': '#EA580C'}
+ITEM it/categories {'id': 'cqc', 'name': 'CQC', 'desc': 'Carta di Qualificazione del Conducente', 'color': '#16A34A'}
+ITEM it/categories {'id': 'cap', 'name': 'CAP KA / KB - Taxi e NCC', 'desc': 'Certificato di Abilitazione Professionale', 'color': '#7C3AED'}
+ITEM it/categories {'id': 'nautica', 'name': 'Patente Nautica', 'desc': 'Entro 12 miglia e senza limiti dalla costa', 'color': '#1E3A8A'}
+ITEM it/categories {'id': 'rev', 'name': 'Revisione Patente', 'desc': 'Esame di revisione della patente', 'color': '#D97706'}
+NODE it/groups dict 6 keys ['base', 'sup', 'cqc', 'cap', 'nautica', 'rcqc']
+NODE it/groups/base dict 2 keys ['sections', 'topics']
+NODE it/groups/base/sections list 5
+ITEM it/groups/base/sections {'id': 's1', 'name': 'Sezione 1 - Definizioni, Pericolo e Precedenza'}
+ITEM it/groups/base/sections {'id': 's2', 'name': 'Sezione 2 - Segnali di Prescrizione'}
+ITEM it/groups/base/sections {'id': 's3', 'name': 'Sezione 3 - Segnali di Indicazione, Temporanei e Semafori'}
+ITEM it/groups/base/sections {'id': 's4', 'name': 'Sezione 4 - Norme di Circolazione e Incroci'}
+ITEM it/groups/base/sections {'id': 's5', 'name': 'Sezione 5 - Veicolo, Sicurezza, Documenti e Ambiente'}
+NODE it/groups/base/topics list 25
+ITEM it/groups/base/topics {'id': 'b01', 'name': "Definizioni stradali e doveri nell'uso della strada", 'color': '#334155', 'section': 's1'}
+ITEM it/groups/base/topics {'id': 'b02', 'name': 'Segnali di pericolo', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/base/topics {'id': 'b03', 'name': 'Segnali di precedenza', 'color': '#EA580C', 'section': 's1'}
+ITEM it/groups/base/topics {'id': 'b04', 'name': 'Segnali di divieto', 'color': '#9F1239', 'section': 's2'}
+ITEM it/groups/base/topics {'id': 'b05', 'name': 'Segnali di obbligo', 'color': '#1D4ED8', 'section': 's2'}
+ITEM it/groups/base/topics {'id': 'b06', 'name': 'Segnali di indicazione', 'color': '#1D4ED8', 'section': 's3'}
+ITEM it/groups/base/topics {'id': 'b07', 'name': 'Segnali temporanei e di cantiere', 'color': '#F59E0B', 'section': 's3'}
+ITEM it/groups/base/topics {'id': 'b08', 'name': 'Pannelli integrativi dei segnali', 'color': '#1D4ED8', 'section': 's3'}
+ITEM it/groups/base/topics {'id': 'b09', 'name': 'Segnaletica orizzontale e segni sugli ostacoli', 'color': '#EAB308', 'section': 's3'}
+ITEM it/groups/base/topics {'id': 'b10', 'name': 'Segnalazioni semaforiche e degli agenti del traffico', 'color': '#EAB308', 'section': 's3'}
+ITEM it/groups/base/topics {'id': 'b11', 'name': 'Limiti di velocità, pericolo e intralcio alla circolazione', 'color': '#0284C7', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b12', 'name': 'Distanza di sicurezza', 'color': '#0284C7', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b13', 'name': 'Norme sulla circolazione dei veicoli', 'color': '#16A34A', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b14', 'name': 'Esempi di precedenza agli incroci', 'color': '#EA580C', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b15', 'name': 'Norme sul sorpasso', 'color': '#16A34A', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b16', 'name': 'Fermata, sosta, arresto e partenza', 'color': '#0284C7', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b17', 'name': 'Ingombro carreggiata, autostrade, gallerie e traino', 'color': '#16A34A', 'section': 's4'}
+ITEM it/groups/base/topics {'id': 'b18', 'name': 'Uso delle luci, dispositivi acustici, spie e simboli', 'color': '#EAB308', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b19', 'name': 'Dispositivi di equipaggiamento: cinture, casco e seggiolini', 'color': '#7C3AED', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b20', 'name': 'Patenti di guida, punti e documenti di circolazione', 'color': '#334155', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b21', 'name': 'Prevenzione incidenti e comportamento in caso di incidente', 'color': '#DC2626', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b22', 'name': 'Condizioni psicofisiche, alcol, droga e primo soccorso', 'color': '#7C3AED', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b23', 'name': 'Responsabilità civile, penale e assicurazione RCA', 'color': '#334155', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b24', 'name': "Limitazione dei consumi, rispetto dell'ambiente e inquinamento", 'color': '#16A34A', 'section': 's5'}
+ITEM it/groups/base/topics {'id': 'b25', 'name': 'Elementi costitutivi del veicolo, manutenzione e stabilità', 'color': '#991B1B', 'section': 's5'}
+NODE it/groups/sup dict 2 keys ['sections', 'topics']
+NODE it/groups/sup/sections list 1
+ITEM it/groups/sup/sections {'id': 's1', 'name': "Patenti Superiori - Aree d'esame"}
+NODE it/groups/sup/topics list 6
+ITEM it/groups/sup/topics {'id': 's01', 'name': 'Limiti di sagoma, massa e sistemazione del carico', 'color': '#EA580C', 'section': 's1'}
+ITEM it/groups/sup/topics {'id': 's02', 'name': 'Cronotachigrafo e tempi di guida/riposo', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/sup/topics {'id': 's03', 'name': 'Impianto frenante ad aria, sospensioni e meccanica', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/sup/topics {'id': 's04', 'name': 'Aggancio rimorchi e semirimorchi', 'color': '#1D4ED8', 'section': 's1'}
+ITEM it/groups/sup/topics {'id': 's05', 'name': 'Trasporto merci pericolose ADR e documenti trasporto', 'color': '#334155', 'section': 's1'}
+ITEM it/groups/sup/topics {'id': 's06', 'name': 'Trasporto passeggeri e uscite di sicurezza Patente D', 'color': '#16A34A', 'section': 's1'}
+NODE it/groups/cqc dict 2 keys ['sections', 'topics']
+NODE it/groups/cqc/sections list 3
+ITEM it/groups/cqc/sections {'id': 'comune', 'name': 'Parte Comune'}
+ITEM it/groups/cqc/sections {'id': 'merci', 'name': 'Specifica Merci'}
+ITEM it/groups/cqc/sections {'id': 'persone', 'name': 'Specifica Persone'}
+NODE it/groups/cqc/topics list 10
+ITEM it/groups/cqc/topics {'id': 'qc1', 'name': 'Guida razionale e sicurezza', 'color': '#0284C7', 'section': 'comune'}
+ITEM it/groups/cqc/topics {'id': 'qc2', 'name': 'Regolamentazione sociale e cronotachigrafo', 'color': '#1D4ED8', 'section': 'comune'}
+ITEM it/groups/cqc/topics {'id': 'qc3', 'name': 'Salute, primo soccorso ed emergenze', 'color': '#DC2626', 'section': 'comune'}
+ITEM it/groups/cqc/topics {'id': 'qc4', 'name': 'Contesto economico e immagine aziendale', 'color': '#334155', 'section': 'comune'}
+ITEM it/groups/cqc/topics {'id': 'qm1', 'name': 'Fissaggio del carico', 'color': '#EA580C', 'section': 'merci'}
+ITEM it/groups/cqc/topics {'id': 'qm2', 'name': 'Documenti di trasporto', 'color': '#334155', 'section': 'merci'}
+ITEM it/groups/cqc/topics {'id': 'qm3', 'name': 'Contratti e normativa merci', 'color': '#16A34A', 'section': 'merci'}
+ITEM it/groups/cqc/topics {'id': 'qp1', 'name': 'Sicurezza e comfort passeggeri', 'color': '#0284C7', 'section': 'persone'}
+ITEM it/groups/cqc/topics {'id': 'qp2', 'name': 'Trasporto disabili, bagagli e scuolabus', 'color': '#7C3AED', 'section': 'persone'}
+ITEM it/groups/cqc/topics {'id': 'qp3', 'name': 'Normativa trasporto viaggiatori', 'color': '#16A34A', 'section': 'persone'}
+NODE it/groups/cap dict 2 keys ['sections', 'topics']
+NODE it/groups/cap/sections list 1
+ITEM it/groups/cap/sections {'id': 's1', 'name': 'CAP KA / KB - Taxi e NCC'}
+NODE it/groups/cap/topics list 5
+ITEM it/groups/cap/topics {'id': 'k1', 'name': 'Normativa Taxi e NCC', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/cap/topics {'id': 'k2', 'name': 'Circolazione urbana e toponomastica', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/cap/topics {'id': 'k3', 'name': 'Tariffe e tassametro', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/cap/topics {'id': 'k4', 'name': "Comportamento con l'utenza e bagagli", 'color': '#EA580C', 'section': 's1'}
+ITEM it/groups/cap/topics {'id': 'k5', 'name': 'Sicurezza del veicolo e sanzioni', 'color': '#DC2626', 'section': 's1'}
+NODE it/groups/nautica dict 2 keys ['sections', 'topics']
+NODE it/groups/nautica/sections list 1
+ITEM it/groups/nautica/sections {'id': 's1', 'name': 'Patente Nautica'}
+NODE it/groups/nautica/topics list 8
+ITEM it/groups/nautica/topics {'id': 'n1', 'name': 'Teoria dello scafo e motore', 'color': '#1E3A8A', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n2', 'name': 'Manovre, ormeggio e ancoraggio', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n3', 'name': 'Precedenze e fanali COLREG', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n4', 'name': 'Boe, mede e fari IALA', 'color': '#EAB308', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n5', 'name': 'Meteorologia marina', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n6', 'name': 'Carte nautiche, bussola ed esercizi di carteggio', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n7', 'name': 'Normativa diportistica e dotazioni di sicurezza', 'color': '#EA580C', 'section': 's1'}
+ITEM it/groups/nautica/topics {'id': 'n8', 'name': 'Propulsione a vela', 'color': '#0284C7', 'section': 's1'}
+NODE it/groups/rcqc dict 2 keys ['sections', 'topics']
+NODE it/groups/rcqc/sections list 1
+ITEM it/groups/rcqc/sections {'id': 's1', 'name': 'Revisione CQC'}
+NODE it/groups/rcqc/topics list 56
+ITEM it/groups/rcqc/topics {'id': 'm01', 'name': 'Tipologia 11 CQC', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm02', 'name': 'Tipologia 12 CQC', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm03', 'name': 'Tipologia 13 CQC', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm04', 'name': 'Segnali di pericolo', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm05', 'name': 'Segnali di divieto', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm06', 'name': 'Segnali di obbligo', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm07', 'name': 'Segnali di precedenza', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm08', 'name': 'Segnaletica orizzontale; segni sugli ostacoli', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm09', 'name': 'Segnalazioni semaforiche; segnalazioni degli agenti del traffico', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm10', 'name': 'Limiti di velocitÃ\xa0; pericolo e intralcio alla circolazione; comportamenti ai passaggi a livello', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm11', 'name': 'Distanza di sicurezza', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm12', 'name': 'Norme sulla circol. dei veicoli; pos. dei veicoli sulla carreggiata; cambio di direz. di corsia (svolta); comp. in presenza di', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm13', 'name': 'Norme sul sorpasso', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm14', 'name': 'Fermata, sosta, arresto e partenza', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm15', 'name': 'Ingombro della carreggiata; segnalazione di veicolo fermo; norme sulla circolazione in autostrada e strade extraurbane', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm16', 'name': 'Uso delle luci; uso dei dispositivi acustici; spie e simboli', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm17', 'name': 'Dispositivi di equipaggiamento: funzione ed uso; cinture di sicurezza e sistemi di ritenuta per bambini; casco protettivo;', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm18', 'name': 'Comportamenti per prevenire  incidenti stradali; comportamento in caso di incidente stradale; peculiaritÃ\xa0 della guida di', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm19', 'name': 'Guida in relazione alle qualitÃ\xa0 e condizioni fisiche e psichiche; alcool, droga e farmaci ; primo soccorso', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm20', 'name': 'Limitazione dei consumi; rispetto dellÂ¿ambiente; inquinamento: atmosferico, acustico, da cattivo smaltimento dei rifiuti', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm21', 'name': 'Disposizioni che regolano i periodi di guida e di riposo', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm22', 'name': 'Impiego del cronotachigrafo', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm23', 'name': 'Comportamento in caso di incidente; misure da adottare in caso di incidente o situazione assimilabile, compresi gli interventi', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm24', 'name': 'Limitazione del campo visivo legata alle caratteristiche del veicolo (1 2 3 5 6)', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm25', 'name': 'Fattori di sicurezza relativi al caricamento dei veicoli - ResponsabilitÃ\xa0 del conducente nei confronti delle persone trasportate (1', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm26', 'name': 'Manutenzione dei veicoli a scopo preventivo e effettuazione delle opportune riparazioni ordinarie (3 4 6 7)', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'm27', 'name': 'Manutenzione dei veicoli a scopo preventivo e effettuazione delle opportune riparazioni ordinarie (3 4)', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p01', 'name': 'Tipologia 14 CQC', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p02', 'name': 'Tipologia 15 CQC', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p03', 'name': 'Tipologia 16 CQC', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p04', 'name': 'Segnali di pericolo', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p05', 'name': 'Segnali di divieto', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p06', 'name': 'Segnali di obbligo', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p07', 'name': 'Segnali di precedenza', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p08', 'name': 'Segnaletica orizzontale; segni sugli ostacoli', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p09', 'name': 'Segnalazioni semaforiche; segnalazioni degli agenti del traffico', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p10', 'name': 'Limiti di velocitÃ\xa0; pericolo e intralcio alla circolazione; comportamenti ai passaggi a livello', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p11', 'name': 'Distanza di sicurezza', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p12', 'name': 'Norme sulla circol. dei veicoli; pos. dei veicoli sulla carreggiata; cambio di direz. di corsia (svolta); comp. in presenza di', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p13', 'name': 'Norme sul sorpasso', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p14', 'name': 'Fermata, sosta, arresto e partenza', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p15', 'name': 'Ingombro della carreggiata; segnalazione di veicolo fermo; norme sulla circolazione in autostrada e strade extraurbane', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p16', 'name': 'Uso delle luci; uso dei dispositivi acustici; spie e simboli', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p17', 'name': 'Dispositivi di equipaggiamento: funzione ed uso; cinture di sicurezza e sistemi di ritenuta per bambini; casco protettivo;', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p18', 'name': 'Comportamenti per prevenire  incidenti stradali; comportamento in caso di incidente stradale; peculiaritÃ\xa0 della guida di', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p19', 'name': 'Guida in relazione alle qualitÃ\xa0 e condizioni fisiche e psichiche; alcool, droga e farmaci ; primo soccorso', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p20', 'name': 'Limitazione dei consumi; rispetto dellÂ¿ambiente; inquinamento: atmosferico, acustico, da cattivo smaltimento dei rifiuti', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p21', 'name': 'Disposizioni che regolano i periodi di guida e di riposo', 'color': '#7C3AED', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p22', 'name': 'Impiego del cronotachigrafo', 'color': '#DB2777', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p23', 'name': 'Comportamento in caso di incidente; misure da adottare in caso di incidente o situazione assimilabile, compresi gli interventi', 'color': '#0891B2', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p24', 'name': 'Limitazione del campo visivo legata alle caratteristiche del veicolo (1 2 3 5 6)', 'color': '#65A30D', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p25', 'name': 'Limitazione del campo visivo legata alle caratteristiche del veicolo (5 6)', 'color': '#DC2626', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p26', 'name': 'Fattori di sicurezza relativi al caricamento dei veicoli - ResponsabilitÃ\xa0 del conducente nei confronti delle persone trasportate (1', 'color': '#EA5800', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p27', 'name': 'Fattori di sicurezza relativi al caricamento dei veicoli - ResponsabilitÃ\xa0 del conducente nei confronti delle persone trasportate (5', 'color': '#16A34A', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p28', 'name': 'Manutenzione dei veicoli a scopo preventivo e effettuazione delle opportune riparazioni ordinarie (3 4 6 7)', 'color': '#0284C7', 'section': 's1'}
+ITEM it/groups/rcqc/topics {'id': 'p29', 'name': 'Manutenzione dei veicoli a scopo preventivo e effettuazione delle opportune riparazioni ordinarie (6 7)', 'color': '#7C3AED', 'section': 's1'}
+NODE it/licenses list 25
+ITEM it/licenses {'id': 'am', 'cat': 'amab', 'name': 'AM', 'desc': 'Ciclomotori', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'a1', 'cat': 'amab', 'name': 'A1', 'desc': 'Motocicli leggeri', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'a2', 'cat': 'amab', 'name': 'A2', 'desc': 'Motocicli di media potenza', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'a', 'cat': 'amab', 'name': 'A', 'desc': 'Motocicli', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'b1', 'cat': 'amab', 'name': 'B1', 'desc': 'Quadricicli', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'b', 'cat': 'amab', 'name': 'B', 'desc': 'Autovetture', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'be', 'cat': 'amab', 'name': 'BE', 'desc': 'Autovetture con rimorchio', 'minutes': 20, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'c1', 'cat': 'sup', 'name': 'C1', 'desc': 'Camion leggeri', 'minutes': 20, 'count': 20, 'max_err': 2, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'c1e', 'cat': 'sup', 'name': 'C1E', 'desc': 'Camion leggeri con rimorchio', 'minutes': 20, 'count': 20, 'max_err': 2, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'c', 'cat': 'sup', 'name': 'C', 'desc': 'Camion pesanti', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'ce', 'cat': 'sup', 'name': 'CE', 'desc': 'Camion pesanti con rimorchio', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'd1', 'cat': 'sup', 'name': 'D1', 'desc': 'Minibus', 'minutes': 20, 'count': 20, 'max_err': 2, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'd1e', 'cat': 'sup', 'name': 'D1E', 'desc': 'Minibus con rimorchio', 'minutes': 20, 'count': 20, 'max_err': 2, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'd', 'cat': 'sup', 'name': 'D', 'desc': 'Autobus', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'de', 'cat': 'sup', 'name': 'DE', 'desc': 'Autobus con rimorchio', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'sup', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'cqcm', 'cat': 'cqc', 'name': 'CQC Merci', 'desc': 'Base completo - Parte Comune + Merci', 'minutes': 90, 'count': 70, 'max_err': 7, 'group': 'cqc', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'cqcp', 'cat': 'cqc', 'name': 'CQC Persone', 'desc': 'Base completo - Parte Comune + Persone', 'minutes': 90, 'count': 70, 'max_err': 7, 'group': 'cqc', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'cqce', 'cat': 'cqc', 'name': 'CQC Estensione / Ripristino', 'desc': 'Estensione o ripristino', 'minutes': 40, 'count': 30, 'max_err': 3, 'group': 'cqc', 'rhymes': 'sup', 'topics': None}
+ITEM it/licenses {'id': 'cap', 'cat': 'cap', 'name': 'CAP KA / KB', 'desc': 'Taxi e Noleggio con Conducente', 'minutes': 30, 'count': 20, 'max_err': 2, 'group': 'cap', 'rhymes': 'sup', 'topics': None}
+ITEM it/licenses {'id': 'n12', 'cat': 'nautica', 'name': 'Entro 12 miglia', 'desc': 'Navigazione entro 12 miglia dalla costa', 'minutes': 30, 'count': 20, 'max_err': 4, 'group': 'nautica', 'rhymes': 'nautica', 'topics': None}
+ITEM it/licenses {'id': 'nsl', 'cat': 'nautica', 'name': 'Senza limiti dalla costa', 'desc': 'Navigazione senza limiti', 'minutes': 20, 'count': 13, 'max_err': 2, 'group': 'nautica', 'rhymes': 'nautica', 'topics': None}
+ITEM it/licenses {'id': 'ram', 'cat': 'rev', 'name': 'Revisione AM', 'desc': 'Revisione patente AM', 'minutes': 20, 'count': 20, 'max_err': 2, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'rab', 'cat': 'rev', 'name': 'Revisione A1, A2, A, B1, B, BE, C e D', 'desc': 'Revisione patenti A, B, C e D', 'minutes': 30, 'count': 30, 'max_err': 3, 'group': 'base', 'rhymes': 'base', 'topics': None}
+ITEM it/licenses {'id': 'rcqcm', 'cat': 'rev', 'name': 'Revisione CQC Merci', 'desc': 'Revisione CQC trasporto merci', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'rcqc', 'rhymes': 'sup'}
+ITEM it/licenses {'id': 'rcqcp', 'cat': 'rev', 'name': 'Revisione CQC Persone', 'desc': 'Revisione CQC trasporto persone', 'minutes': 40, 'count': 40, 'max_err': 4, 'group': 'rcqc', 'rhymes': 'sup'}
+NODE it/rhymes dict 3 keys ['base', 'sup', 'nautica']
+NODE it/rhymes/base dict 2 keys ['pass', 'fail']
+NODE it/rhymes/base/pass list 5
+ITEM it/rhymes/base/pass 'Scheda perfetta, zero paura, ormai la patente è cosa sicura!'
+ITEM it/rhymes/base/pass "Che grande risultato, l'esame di guida è già conquistato!"
+ITEM it/rhymes/base/pass 'Risposte esatte, mente brillante, sei già pronto a metterti al volante!'
+ITEM it/rhymes/base/pass 'Idoneo alla grande, senza un errore, della strada sei già il migliore!'
+ITEM it/rhymes/base/pass 'Hai fatto centro al primo colpo, su due o quattro ruote sarai un lampo!'
+NODE it/rhymes/base/fail list 5
+ITEM it/rhymes/base/fail 'Oggi respinto, ma non ti fermare, sbaglia qui per non sbagliare a guidare!'
+ITEM it/rhymes/base/fail 'Qualche errore ci può stare, riprova subito e saprai brillare!'
+ITEM it/rhymes/base/fail 'Non mollare al primo intoppo, la prossima volta andrai al galoppo!'
+ITEM it/rhymes/base/fail 'Guarda gli errori e fai attenzione, al prossimo giro sarà un successone!'
+ITEM it/rhymes/base/fail 'Respinto per poco, non ti scoraggiare, chi non si arrende arriva a guidare!'
+NODE it/rhymes/sup dict 2 keys ['pass', 'fail']
+NODE it/rhymes/sup/pass list 5
+ITEM it/rhymes/sup/pass 'Guida pesante da vero campione, questa scheda è una promozione!'
+ITEM it/rhymes/sup/pass "Sei idoneo, che gran professionista, hai tutta la strada a perdita d'vista!"
+ITEM it/rhymes/sup/pass 'Con questo punteggio così brillante, sei il re assoluto del volante!'
+ITEM it/rhymes/sup/pass 'Nessun segreto su merci e motore, hai superato la prova da vero signore!'
+ITEM it/rhymes/sup/pass 'Scheda brillante, zero difetti, per i mezzi pesanti hai i numeri perfetti!'
+NODE it/rhymes/sup/fail list 5
+ITEM it/rhymes/sup/fail 'Anche i giganti hanno un momento no, riprova la scheda e dirai ce la fo!'
+ITEM it/rhymes/sup/fail 'Controlla gli errori con calma e rigore, al prossimo tentativo sarai il migliore!'
+ITEM it/rhymes/sup/fail 'Frena un secondo e guarda lo sbaglio, tornerai in pista senza alcun travaglio!'
+ITEM it/rhymes/sup/fail 'Oggi respinto, ma non mollare, la qualifica saprai conquistare!'
+ITEM it/rhymes/sup/fail 'Un piccolo stop lungo il tuo viaggio, riprova adesso con più coraggio!'
+NODE it/rhymes/nautica dict 2 keys ['pass', 'fail']
+NODE it/rhymes/nautica/pass list 5
+ITEM it/rhymes/nautica/pass 'Vento in poppa e rotta sicura, hai superato anche questa avventura!'
+ITEM it/rhymes/nautica/pass 'Sei idoneo, ottimo comandante, ormai sei pronto per il mare aperto e distante!'
+ITEM it/rhymes/nautica/pass 'Tra boe, fanali e precedenze in mare, nessuno ormai ti può più fermare!'
+ITEM it/rhymes/nautica/pass 'Ancora salpata e zero errori, per navigare hai i numeri migliori!'
+ITEM it/rhymes/nautica/pass 'Che navigatore preciso e brillante, la patente nautica è già lì davanti!'
+NODE it/rhymes/nautica/fail list 5
+ITEM it/rhymes/nautica/fail 'Oggi respinto, ma non ti fermare, sbaglia qui per non sbagliare in mare!'
+ITEM it/rhymes/nautica/fail 'Qualche onda alta ti ha fatto sbandare, riprova la scheda e saprai navigare!'
+ITEM it/rhymes/nautica/fail "Controlla la rotta e guarda l'errore, al prossimo giro sarai il migliore!"
+ITEM it/rhymes/nautica/fail "Non gettare l'ancora al primo intoppo, la prossima volta andrai al galoppo!"
+ITEM it/rhymes/nautica/fail 'Respinto per poco, non ti scoraggiare, chi studia le carte arriva a salpare!'
+DB keys ['users', 'progress', 'exams', 'extra', 'admin', 'sessions']
+DBNODE users list 1
+DBSAMPLE users {'id': '201f6cf6-d4b0-4106-be67-cce64a3c6772', 'name': 'pietro', 'blocked': False, 'created_at': '2026-11-27T23:55:19.802Z', 'last_seen': '2026-11-27T23:55:19.808Z'}
+DBNODE progress dict 2
+DBSUB progress 201f6cf6-d4b0-4106-be67-cce64a3c6772|n12 dict 3
+DBSUB progress 201f6cf6-d4b0-4106-be67-cce64a3c6772|am dict 3
+DBNODE exams list 0
+DBNODE extra list 23883
+DBSAMPLE extra {'id': 'base_1', 'group': 'base', 'topic': 'b01', 'type': 'vf', 'text': 'I veicoli a due ruote, con motore termico fino a 50 cm3 di cilindrata e velocità massima di 45 km/h sono ciclomotori', 'options': [], 'answer': True, 'explanation': "È vero: i veicoli a due ruote, con motore termico fino a 50 cm3 di cilindrata e velocità massima di 45 km/h sono ciclomotori. Questa è l'affermazione corretta per l'argomento Definizioni stradali e veicoli.", 'image': None}
+DBNODE admin dict 3
+DBSUB admin username str 25
+DBSUB admin salt str 32
+DBSUB admin hash str 64
+DBNODE sessions list 2
+DBSAMPLE sessions '08d23a0f-27a3-4cc9-b1ae-98342d200e99'
+IMG 4 Counter({'': 4}) ['base', 'nautica', 'revisione-cqc', 'sup']
