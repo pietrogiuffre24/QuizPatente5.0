@@ -1,0 +1,51 @@
+name: am-diag3-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag3
+        run: |
+          python3 - << 'PY'
+          import re,subprocess,os,zipfile,io,collections
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          html=open('index.html',encoding='utf-8',errors='replace').read()
+          for kw in ['amab','A1/A2','Simulazione','20 minuti','25 minuti','30 domande','ss=','cs=','us=','const ss','let ss','exam','topics','group','licences','categories']:
+              idx=[m.start() for m in re.finditer(re.escape(kw),html)]
+              p('KW',kw,len(idx))
+              for i in idx[:2]: p('CTX',kw,repr(html[max(0,i-250):i+750]))
+          if os.path.isdir('img'):
+              names=os.listdir('img'); p('IMG count',len(names),'ext',collections.Counter(os.path.splitext(n)[1].lower() for n in names),'sample',sorted(names)[:30])
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+          page='https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti'
+          urls=[
+          'https://www.ilportaledellautomobilista.it/documents/20126/1655430/Domande+AM+italiano+04+04+2025.zip/2d4ec5a7-0c51-e61a-fc63-14c1b6c07fdc?t=1744887616773',
+          'https://www.ilportaledellautomobilista.it/documents/20126/1655430/Domande+AM+italiano+04+04+2025.zip/2d4ec5a7-0c51-e61a-fc63-14c1b6c07fdc']
+          subprocess.run(['curl','-sS','-L','-A',ua,'-c','/tmp/c.txt','-o','/tmp/p.html',page])
+          for j,url in enumerate(urls):
+              r=subprocess.run(['curl','-sS','-L','-A',ua,'-e',page,'-b','/tmp/c.txt','-o','/tmp/min%d.zip'%j,'-w','%{http_code} %{size_download} %{content_type}',url],capture_output=True,text=True)
+              p('DL',j,r.stdout,r.stderr[:300])
+              d=open('/tmp/min%d.zip'%j,'rb').read(); p('DLHEAD',j,repr(d[:160]))
+              try:
+                  z=zipfile.ZipFile(io.BytesIO(d))
+                  for n in z.namelist(): p('ENTRY',j,n,z.getinfo(n).file_size)
+                  for n in z.namelist():
+                      if n.lower().endswith(('.txt','.csv','.xml','.json','.html','.htm')):
+                          t=z.read(n).decode('utf-8',errors='replace')
+                          p('TEXT',j,n,len(t),repr(t[:3500]))
+                          p('TEXTTAIL',j,n,repr(t[-1200:]))
+              except Exception as e: p('ZIPERR',j,repr(e))
+          open('tools/am-diag3.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/am-diag3.txt
+          git diff --cached --quiet || git commit -m "diag3 AM 2312"
+          git push
