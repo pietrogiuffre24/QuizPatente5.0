@@ -1,0 +1,34 @@
+name: am-fix5-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Correggi licenza AM
+        run: |
+          python3 - << 'PY'
+          import re
+          html=open('index.html',encoding='utf-8').read()
+          li=html.index('"licenses":')
+          i=html.index('"id":"am"',li)
+          seg=html[i:i+600]
+          seg2=re.sub(r'"subtitle":"[^"]*"','"subtitle":"Ciclomotori e quadricicli leggeri"',seg,count=1)
+          seg2=re.sub(r'"group":"[^"]*"','"group":"am"',seg2,count=1)
+          seg2=re.sub(r'"minutes":\d+','"minutes":25',seg2,count=1)
+          print(repr(seg2[:300]))
+          assert '"group":"am"' in seg2 and '"minutes":25' in seg2 and '"count":30' in seg2 and '"max_err":3' in seg2
+          html=html[:i]+seg2+html[i+600:]
+          open('index.html','w',encoding='utf-8').write(html)
+          print('OK')
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix licenza AM gruppo am 25 minuti"
+          git push
