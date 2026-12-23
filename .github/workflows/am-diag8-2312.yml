@@ -1,0 +1,41 @@
+name: am-diag8-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag8
+        run: |
+          pip install -q curl_cffi beautifulsoup4
+          python3 - << 'PY'
+          from curl_cffi import requests
+          import re
+          out=[]
+          urls=[
+          'https://spesdriver.com/it/domande/segnali-di-pericolo-patente-am',
+          'https://spesdriver.com/it/test/category/706/patente-am',
+          'https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti',
+          'https://www.ilportaledellautomobilista.it/documents/20126/1655430/Domande+AM+italiano+04+04+2025.zip/2d4ec5a7-0c51-e61a-fc63-14c1b6c07fdc?t=1744887616773']
+          s=requests.Session(impersonate='chrome131')
+          for u in urls:
+              try:
+                  r=s.get(u,timeout=60)
+                  t=r.text
+                  out.append(f'URL {u} status={r.status_code} len={len(r.content)} type={r.headers.get("content-type")} risposta={t.count("Risposta corretta")} article={t.count("<article")} head={t[:300]!r}')
+                  if 'Risposta corretta' in t:
+                      i=t.index('Risposta corretta'); out.append('CTX '+repr(t[max(0,i-1500):i+800]))
+              except Exception as e: out.append(f'URL {u} ERR {e!r}')
+          open('tools/am-diag8.txt','w',encoding='utf-8').write('\n'.join(out))
+          print('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/am-diag8.txt
+          git diff --cached --quiet || git commit -m "diag8 AM 2312"
+          git push
