@@ -1,0 +1,53 @@
+name: am-fix-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Correggi configurazione AM
+        run: |
+          python3 - << 'PY'
+          import json,re,subprocess
+          TOPICS=['Segnali di pericolo','Segnali di divieto, obbligo e precedenza','Pannelli integrativi, segnali di indicazione, segnali luminosi e orizzontali','Norme sulla precedenza','Limiti di velocità, distanza di sicurezza, sorpasso, incrocio e norme di comportamento','Fermata, sosta e definizioni generali','Cause di incidenti e assicurazione','Elementi del ciclomotore e uso del casco','Comportamenti e sicurezza alla guida del ciclomotore','Educazione alla legalità e responsabilità']
+          # nomi reali rilevati dalla fonte nel log importazione
+          log=open('tools/am-import.txt',encoding='utf-8').read()
+          names=re.findall(r'TOPIC \d+ (.+?) got=',log)
+          if len(names)==10: TOPICS=names
+          print('TOPICS',TOPICS)
+          commit=subprocess.check_output(['git','log','--format=%H','--grep=AM ministeriale 2034','-1'],text=True).strip()
+          print('import commit',commit)
+          html=subprocess.check_output(['git','show',commit+'^:index.html'],text=True)
+          m=re.search(r"ss=JSON\.parse\('",html); i=m.end(); j=i
+          while True:
+              if html[j]=='\\': j+=2; continue
+              if html[j]=="'": break
+              j+=1
+          raw=html[i:j]
+          data=json.loads(raw.replace("\\'","'"))
+          it=data['rZ']['it']
+          it['groups']['am']={'sections':[{'id':'am','label':'Patente AM','topics':[{'id':f'am{ti:02d}','code':f'{ti:02d}','name':name} for ti,name in enumerate(TOPICS,1)]}]}
+          for lic in it['licenses']:
+              if lic['id']=='am':
+                  lic['group']='am'; lic['subtitle']='Ciclomotori e quadricicli leggeri'; lic['examMinutes']=25; lic['examQuestions']=30; lic['maxErrors']=3
+          js=json.dumps(data,ensure_ascii=False,separators=(',',':'))
+          esc=js.replace('\\','\\\\').replace("'","\\'")
+          # verifica roundtrip come farebbe JS+JSON.parse
+          back=json.loads(esc.replace("\\'","'").replace('\\\\','\\'))
+          assert back['rZ']['it']['groups']['am']['sections'][0]['topics'][0]['name']==TOPICS[0]
+          html=html[:i]+esc+html[j:]
+          open('index.html','w',encoding='utf-8').write(html)
+          print('OK index riscritto, len',len(html))
+          PY
+      - name: Commit fix
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix configurazione AM 2312"
+          git push
