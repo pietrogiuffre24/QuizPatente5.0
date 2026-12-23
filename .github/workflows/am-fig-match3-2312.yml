@@ -1,0 +1,72 @@
+name: am-fig-match3-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - name: Figure AM esatte con nome figura_N
+        run: |
+          pip install -q Pillow
+          python3 - << 'PY'
+          import os,json,re,shutil,collections,subprocess
+          from PIL import Image,ImageChops
+          def vec(p):
+              im=Image.open(p).convert('RGBA')
+              bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im); im=bg.convert('RGB')
+              diff=ImageChops.difference(im,Image.new('RGB',im.size,(255,255,255))).convert('L').point(lambda x:255 if x>18 else 0)
+              box=diff.getbbox()
+              if box: im=im.crop(box)
+              return list(im.resize((96,96)).tobytes())
+          base={}
+          for f in os.listdir('img/base'):
+              if re.fullmatch(r'figura_\d+\.png',f):
+                  try: base[f]=vec('img/base/'+f)
+                  except Exception: pass
+          prev=None
+          for rev in subprocess.check_output(['git','rev-list','-n','20','HEAD']).decode().split():
+              try: data=subprocess.check_output(['git','show',rev+':database_quiz.json'])
+              except Exception: continue
+              cand=json.loads(data)
+              if any((q.get('image') or '').startswith('img/am/it-') for q in cand['extra'] if q.get('group')=='am'):
+                  prev=cand; print('prev rev',rev); break
+          assert prev, 'versione originale AM non trovata'
+          previmg={q['id']:q.get('image') for q in prev['extra'] if q.get('group')=='am'}
+          db=json.load(open('database_quiz.json',encoding='utf-8'))
+          am=[q for q in db['extra'] if q.get('group')=='am']
+          for q in am:
+              if previmg.get(q['id']): q['image']=previmg[q['id']]
+          files=sorted(set(os.path.basename(q['image']) for q in am if q.get('image')))
+          mapping={}; report=[]; used=collections.Counter()
+          for f in files:
+              v=vec('img/am/'+f); best=None; bd=1e18; sec=1e18
+              for bf,bv in base.items():
+                  d=sum(abs(a-b) for a,b in zip(v,bv))/len(v)
+                  if d<bd: sec=bd; bd=d; best=bf
+                  elif d<sec: sec=d
+              n=re.search(r'(\d+)',best).group(1); used[n]+=1
+              ext=os.path.splitext(f)[1].lower() or '.jpg'
+              new=f'figura_{n}{ext}' if used[n]==1 else f'figura_{n}_{used[n]}{ext}'
+              shutil.copyfile('img/am/'+f,'img/am/'+new); mapping[f]=new
+              report.append(f'{f} -> {new} dist={bd:.2f} second={sec:.2f}')
+          changed=0
+          for q in am:
+              if q.get('image'):
+                  q['image']='img/am/'+mapping[os.path.basename(q['image'])]; changed+=1
+          report.append(f'QUESTIONS_WITH_FIG {changed} unique_files={len(files)} am_total={len(am)}')
+          json.dump(db,open('database_quiz.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+          open('tools/am-fig-match2.txt','w').write('\n'.join(report))
+          print(report[-1])
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add database_quiz.json tools/am-fig-match2.txt img/am
+          git commit -m "AM immagini esatte con codice Fig"
+          git push
