@@ -1,0 +1,16 @@
+DISCOVERED [('segnali-di-pericolo-patente-am', 'Segnali di pericolo', 252), ('segnali-di-divieto-di-obbligo-e-di-precedenza-patente-am', 'Segnali di divieto, di obbligo e di precedenza', 332), ('pannelli-integrativi-segnali-di-indicazione-luminosi-e-orizzontali-patente-am', 'Pannelli integrativi, segnali di indicazione, luminosi e orizzontali', 276), ('norme-sulla-precedenza-patente-am', 'Norme sulla precedenza', 119), ('velocita-distanza-di-sicurezza-sorpasso-e-cambio-di-direzione-patente-am', 'Velocità, distanza di sicurezza, sorpasso e cambio di direzione', 180), ('fermata-sosta-e-definizioni-stradali-patente-am', 'Fermata, sosta e definizioni stradali', 101), ('cause-di-incidenti-e-assicurazione-patente-am', 'Cause di incidenti e assicurazione', 200), ('elementi-del-ciclomotore-e-casco-patente-am', 'Elementi del ciclomotore e casco', 169), ('comportamenti-alla-guida-del-ciclomotore-patente-am', 'Comportamenti alla guida del ciclomotore', 187), ('educazione-alla-legalita-patente-am', 'Educazione alla legalità', 218)]
+TOPIC 1 Segnali di pericolo got=252 expected=252
+TOPIC 2 Segnali di divieto, di obbligo e di precedenza got=332 expected=332
+TOPIC 3 Pannelli integrativi, segnali di indicazione, luminosi e orizzontali got=276 expected=276
+TOPIC 4 Norme sulla precedenza got=119 expected=119
+TOPIC 5 Velocità, distanza di sicurezza, sorpasso e cambio di direzione got=180 expected=180
+TOPIC 6 Fermata, sosta e definizioni stradali got=101 expected=101
+TOPIC 7 Cause di incidenti e assicurazione got=200 expected=200
+TOPIC 8 Elementi del ciclomotore e casco got=169 expected=169
+TOPIC 9 Comportamenti alla guida del ciclomotore got=187 expected=187
+TOPIC 10 Educazione alla legalità got=218 expected=218
+IMAGES 138 total_bytes=2160665
+BEFORE {'base': 7052, 'cap': 1493, 'nautica': 1705, 'sup': 3339, 'cqc': 5204, 'rcqc': 5090}
+AFTER {'base': 7052, 'cap': 1493, 'nautica': 1705, 'sup': 3339, 'cqc': 5204, 'rcqc': 5090, 'am': 2034}
+CONFIG am group=am exam=30/25/3 topics=10
+SAMPLE {'q': 'Il segnale raffigurato preavvisa un tratto di strada con pavimentazione irregolare', 'ans': True, 'expl': "L'affermazione è vera: il segnale indica una strada deformata, cioè con pavimentazione irregolare. Nella figura vedi un triangolo con bordo rosso e, al centro, il profilo di una strada con gobbe e avvallamenti. Ti avvisa in anticipo che il fondo stradale non è liscio, così puoi rallentare prima di arrivarci: su due ruote una buca o una gobba presa veloce può farti perdere l'equilibrio.", 'img': 'img/am/it-8c69ac01bdb4.jpg'}
