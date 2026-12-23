@@ -1,0 +1,73 @@
+name: am-diag2-2312
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifica NECA AM
+        run: |
+          pip install -q pypdf
+          python3 - << 'PY'
+          import re,subprocess,os,zipfile,io,hashlib
+          out=[]
+          def p(*a): out.append(' '.join(str(x) for x in a))
+          html=open('index.html',encoding='utf-8',errors='replace').read()
+          p('SCRIPTS',re.findall(r'<script[^>]*>',html)[:20])
+          for kw in ['group:','exam','minutes','duration','maxError','timeLimit','ss.ab','topics:[','label:"AM"','"AM"','cs=','us=']:
+              idx=[m.start() for m in re.finditer(re.escape(kw),html)]
+              p('KW',kw,len(idx))
+              for i in idx[:3]: p('CTX',kw,repr(html[max(0,i-300):i+900]))
+          ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'
+          def dl(name,url,ref='https://www.neca.it/listati.html'):
+              r=subprocess.run(['curl','-sS','-L','-A',ua,'-e',ref,'-o','/tmp/'+name,'-w','%{http_code} %{size_download} %{content_type}',url],capture_output=True,text=True)
+              p('DL',name,r.stdout,r.stderr[:300])
+              if os.path.exists('/tmp/'+name):
+                  d=open('/tmp/'+name,'rb').read(); p('DLHEAD',name,hashlib.md5(d).hexdigest(),repr(d[:200])); return d
+              return b''
+          am=dl('neca_am.zip','https://www.neca.it/assets/pdf/ListatoAM.zip')
+          ab=dl('neca_ab.pdf','https://www.neca.it/assets/pdf/ListatoAB.pdf')
+          def pdftext(data,label):
+              try:
+                  from pypdf import PdfReader
+                  r=PdfReader(io.BytesIO(data)); txt='\n'.join((pg.extract_text() or '') for pg in r.pages)
+                  p('PDF',label,'pages',len(r.pages),'chars',len(txt))
+                  for kw in ['ciclomotore','Ciclomotore','autostrada','airbag','seggiolini','casco','Fig.','VERO','FALSO']:
+                      p('PDFKW',label,kw,txt.lower().count(kw.lower()))
+                  p('PDFHEAD',label,repr(txt[:2500]))
+                  p('PDFTAIL',label,repr(txt[-1200:]))
+                  return txt
+              except Exception as e:
+                  p('PDFERR',label,repr(e)); return ''
+          try:
+              z=zipfile.ZipFile(io.BytesIO(am))
+              for n in z.namelist():
+                  p('NECAAMENTRY',n,z.getinfo(n).file_size)
+                  if n.lower().endswith('.pdf'): pdftext(z.read(n),'NECA_AM_'+n)
+                  elif n.lower().endswith(('.txt','.csv','.xml','.json')):
+                      t=z.read(n).decode('utf-8',errors='replace'); p('NECAAMTEXT',n,len(t),repr(t[:2500]))
+          except Exception as e: p('NECAAMZIPERR',repr(e))
+          pdftext(ab,'NECA_AB')
+          page='https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti'
+          url='https://www.ilportaledellautomobilista.it/documents/20126/0/QuizPatenteAM_04_04_2025.zip/4e6d4db6-7b3c-0a72-6b90-9adfe7e7a2ec?t=1744887616773'
+          subprocess.run(['curl','-sS','-L','-A',ua,'-c','/tmp/c.txt','-o','/tmp/p.html',page])
+          r=subprocess.run(['curl','-sS','-L','-A',ua,'-e',page,'-b','/tmp/c.txt','-o','/tmp/min_am.zip','-w','%{http_code} %{size_download} %{content_type}',url],capture_output=True,text=True)
+          p('MINAM',r.stdout,r.stderr[:300])
+          if os.path.exists('/tmp/min_am.zip'):
+              d=open('/tmp/min_am.zip','rb').read(); p('MINAMHEAD',len(d),repr(d[:200]))
+              try:
+                  z=zipfile.ZipFile(io.BytesIO(d))
+                  for n in z.namelist(): p('MINAMENTRY',n,z.getinfo(n).file_size)
+              except Exception as e: p('MINAMZIPERR',repr(e))
+          open('tools/am-diag2.txt','w',encoding='utf-8').write('\n'.join(out))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/am-diag2.txt
+          git diff --cached --quiet || git commit -m "diag2 NECA AM 2312"
+          git push
